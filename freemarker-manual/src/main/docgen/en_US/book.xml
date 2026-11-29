@@ -31021,7 +31021,18 @@ TemplateModel x = env.getVariable("x");  // get variable x</programlisting>
 
           <itemizedlist>
             <listitem>
-              <para>TODO</para>
+              <para><link
+              xlink:href="https://github.com/apache/freemarker/pull/136">GitHub
+              PR-136</link>: Fixed GraalVM native-image issue with
+              FreeMarker's logging facility:
+              <literal>reflect-config.json</literal>:
+              <literal>freemarker.log</literal> factory classes for Commons
+              Logging, Log4j, and Avalon had an invalid
+              <literal>.java</literal> suffix, so they weren't registered for
+              reflection. In native images, FreeMarker then printed an error
+              and fell back to another logger (typically JUL), or disabled
+              logging if the library was selected via
+              <literal>org.freemarker.loggerLibrary</literal>.</para>
             </listitem>
           </itemizedlist>
         </section>
