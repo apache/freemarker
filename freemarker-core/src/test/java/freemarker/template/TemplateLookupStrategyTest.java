@@ -512,6 +512,7 @@ public class TemplateLookupStrategyTest {
             final String domain = "bar.com";
             try {
                 cfg.getTemplate("i3.ftl", locale, domain, "utf-8", true, false);
+                fail();
             } catch (TemplateNotFoundException e) {
                 assertEquals("i3.ftl", e.getTemplateName());
                 assertEquals(domain, e.getCustomLookupCondition());
