@@ -1516,7 +1516,7 @@ public class FreemarkerServlet extends HttpServlet {
         
         final int n = Integer.parseInt(value.substring(0, lastDigitIdx + 1).trim());
         
-        final String unitStr = value.substring(lastDigitIdx + 1).trim().toUpperCase();
+        final String unitStr = value.substring(lastDigitIdx + 1).trim().toUpperCase(Locale.ROOT);
         final int unit;
         if (unitStr.length() == 0 || unitStr.equals("B")) {
             unit = 1;
